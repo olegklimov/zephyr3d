@@ -72,7 +72,7 @@ export class InstanceBindGroupAllocator extends Disposable {
           pb.main(function () {});
         }
       });
-      InstanceBindGroupAllocator._instanceBindGroupLayout = buildInfo[2][3];
+      InstanceBindGroupAllocator._instanceBindGroupLayout = buildInfo![2][3];
     }
     const bindGroup: CachedBindGroup = {
       bindGroup: getDevice().createBindGroup(InstanceBindGroupAllocator._instanceBindGroupLayout),

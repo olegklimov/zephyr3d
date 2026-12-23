@@ -1446,7 +1446,7 @@ export class WaterMaterial extends applyMaterialMixins(MeshMaterial, mixinLight)
   vertexShader(scope: PBFunctionScope) {
     super.vertexShader(scope);
     const pb = scope.$builder;
-    this.waveGenerator?.setupUniforms(scope, 2);
+    this.waveGenerator?.setupUniforms(pb.getGlobalScope(), 2);
     scope.$inputs.position = pb.vec3().attrib('position');
     if (this.surfaceMode === 'mesh') {
       // (mesh vertex spacing in metres, 0, 0, 0)
@@ -1592,7 +1592,7 @@ export class WaterMaterial extends applyMaterialMixins(MeshMaterial, mixinLight)
   fragmentShader(scope: PBFunctionScope) {
     super.fragmentShader(scope);
     const pb = scope.$builder;
-    this.waveGenerator?.setupUniforms(scope, 2);
+    this.waveGenerator?.setupUniforms(pb.getGlobalScope(), 2);
     if (this.clippedToRegion) {
       scope.region = pb.vec4().uniform(2);
     }

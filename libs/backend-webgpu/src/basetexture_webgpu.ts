@@ -1,5 +1,3 @@
-/// <reference types="@webgpu/types" />
-
 import { DEPTH_COMPARE_CLOSER } from '@zephyr3d/base';
 import { WebGPUObject } from './gpuobject_webgpu';
 import type {
@@ -362,7 +360,7 @@ export abstract class WebGPUBaseTexture<
         } else if ((u as UploadImage).image) {
           const upload = u as UploadImage;
           // FIXME: copy image cannot be queued into the command buffer
-          const copyView: GPUImageCopyTextureTagged = {
+          const copyView: GPUCopyExternalImageDestInfo = {
             texture: this._object as GPUTexture,
             origin: {
               x: upload.offsetX,

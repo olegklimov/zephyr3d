@@ -244,7 +244,7 @@ export class ShaderHelper {
           pb.main(function () {});
         }
       });
-      bindGroupLayout = buildInfo[2][1];
+      bindGroupLayout = buildInfo![2][1];
       this._drawableBindGroupLayouts[hash] = bindGroupLayout;
     }
     return bindGroupLayout;

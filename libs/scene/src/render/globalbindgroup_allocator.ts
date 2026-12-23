@@ -36,7 +36,7 @@ export class GlobalBindGroupAllocator {
             pb.main(function () {});
           }
         });
-        layout = ret[2][0];
+        layout = ret![2][0];
         GlobalBindGroupAllocator._layouts[hash] = layout;
       }
       bindGroup = ctx.device.createBindGroup(layout);

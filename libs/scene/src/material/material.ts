@@ -422,7 +422,7 @@ export class Material extends Disposable implements Clonable<Material>, IDisposa
     let state = this._states[hash];
     if (!state) {
       let programEntry = Material._programCache[hash];
-      let program = programEntry?.program;
+      let program: Nullable<GPUProgram> = programEntry?.program ?? null;
       if (!program) {
         program = this.createProgram(ctx, pass) ?? null;
         if (program) {
@@ -723,7 +723,7 @@ export class Material extends Disposable implements Clonable<Material>, IDisposa
    * @param _pass - Pass number.
    * @returns The created program, or `null` on failure.
    */
-  protected _createProgram(_pb: ProgramBuilder, _ctx: DrawContext, _pass: number): GPUProgram {
+  protected _createProgram(_pb: ProgramBuilder, _ctx: DrawContext, _pass: number): Nullable<GPUProgram> {
     throw new Error('Abstract function call');
   }
   /**

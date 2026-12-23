@@ -430,7 +430,7 @@ export enum PBAddressSpace {
   STORAGE = 'storage'
 }
 
-enum PBTypeClass {
+export enum PBTypeClass {
   UNKNOWN = 0,
   PLAIN,
   ARRAY,

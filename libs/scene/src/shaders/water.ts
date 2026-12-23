@@ -4,6 +4,7 @@ import type {
   GPUProgram,
   PBGlobalScope,
   PBInsideFunctionScope,
+  PBScope,
   PBShaderExp,
   ProgramBuilder,
   TextureFormat
@@ -11,7 +12,7 @@ import type {
 import type { WaveGenerator } from '../render/wavegenerator';
 import { getDevice } from '../app/api';
 
-function getFragCoord(scope: PBGlobalScope, useComputeShader: boolean) {
+function getFragCoord(scope: PBScope, useComputeShader: boolean) {
   return useComputeShader ? scope.$builtins.globalInvocationId.xy : scope.$builtins.fragCoord.xy;
 }
 
